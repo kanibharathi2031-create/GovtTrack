@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovtTrack - Government Exam Updates</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #155eef;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #155eef;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #123c83, #2875db);
+            color: white;
+            padding: 75px 8%;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .container {
+            padding: 40px 8%;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .stat-card h2 {
+            color: #155eef;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            font-size: 26px;
+        }
+
+        .filter-box {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            flex: 1;
+            min-width: 150px;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #155eef;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .exam-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .exam-card h3 {
+            color: #123c83;
+            font-size: 22px;
+            margin: 15px 0 8px;
+        }
+
+        .organization {
+            color: #64748b;
+        }
+
+        .tag {
+            background: #eaf1ff;
+            color: #155eef;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status {
+            background: #e8f8ee;
+            color: #15803d;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 20px 0;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .description {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .links a {
+            display: inline-block;
+            background: #155eef;
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 6px;
+            margin: 5px 8px 0 0;
+        }
+
+        .links a:hover, button:hover {
+            background: #1049b5;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #102c59;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .details {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GovtTrack</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#exams">Exam Updates</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Find Your Next Government Opportunity</h1>
+    <p>
+        Stay updated with Central Government, Tamil Nadu Government,
+        Banking and Railway examinations. Find all exam notifications
+        in one place.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat-card">
+            <h2>{{ total_count }}</h2>
+            <p>Total Published Exams</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ open_count }}</h2>
+            <p>Applications Open</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>One Place</h2>
+            <p>All Government Exam Updates</p>
+        </div>
+    </section>
+
+    <h2 class="section-title" id="exams">
+        Explore Government Exams
+    </h2>
+
+    <form method="GET" action="/" class="filter-box">
+
+        <input type="text" name="q"
+               placeholder="Search exam or organization..."
+               value="{{ query }}">
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for value, label in categories %}
+                <option value="{{ value }}"
+                    {% if selected_category == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="Open"
+                {% if selected_status == "Open" %}selected{% endif %}>
+                Open
+            </option>
+            <option value="Upcoming"
+                {% if selected_status == "Upcoming" %}selected{% endif %}>
+                Upcoming
+            </option>
+            <option value="Closed"
+                {% if selected_status == "Closed" %}selected{% endif %}>
+                Closed
+            </option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% for exam in exams %}
+
+        <div class="exam-card">
+
+            <span class="tag">{{ exam.get_category_display }}</span>
+            <span class="status">{{ exam.application_status }}</span>
+
+            <h3>{{ exam.title }}</h3>
+            <p class="organization">{{ exam.organization }}</p>
+
+            <div class="details">
+                <span><b>Vacancies:</b>
+                    {{ exam.vacancies|default:"Not announced" }}</span>
+
+                <span><b>Application Start:</b>
+                    {{ exam.application_start|date:"d M Y"|default:"Not announced" }}</span>
+
+                <span><b>Last Date:</b>
+                    {{ exam.application_end|date:"d M Y"|default:"Not announced" }}</span>
+
+                <span><b>Exam Date:</b>
+                    {{ exam.exam_date|date:"d M Y"|default:"Not announced" }}</span>
+            </div>
+
+            {% if exam.description %}
+                <p class="description">{{ exam.description }}</p>
+            {% endif %}
+
+            <div class="links">
+                {% if exam.official_notification_url %}
+                    <a href="{{ exam.official_notification_url }}"
+                       target="_blank" rel="noopener noreferrer">
+                        Official Notification
+                    </a>
+                {% endif %}
+
+                {% if exam.application_url %}
+                    <a href="{{ exam.application_url }}"
+                       target="_blank" rel="noopener noreferrer">
+                        Apply Now
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>No Exams Found</h3>
+            <p>Try changing your search or filters.</p>
+        </div>
+
+    {% endfor %}
+
+    <p style="color:#64748b; margin-top:20px; font-size:13px;">
+        Note: Always verify exam details through the official notification.
+    </p>
+
+</main>
+
+<footer>
+    <h3>GovtTrack</h3>
+    <p>Your Government Exam Information Platform</p>
+    <p>© 2026 GovtTrack. Demo Project.</p>
+</footer>
+
+</body>
+</html>
